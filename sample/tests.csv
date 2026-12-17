@@ -1,6 +1,0 @@
-test_id,baseline,build,result
-T1,B1,X2,PASS
-T2,B1,X2,FAIL
-T3,B1,X1,PASS
-T4,B1,,
-T5,B1,X2,PASS

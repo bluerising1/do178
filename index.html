@@ -1,40 +1,239 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Flightline • Trace review</title>
-<link rel="stylesheet" href="style.css">
-<header><div class="wrap bar">
-<svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#62e4d0" d="M2 26 32 4 20 33l-4-11 10-11L12 22z"/><path fill="white" d="m4 32 8-8 2 5z"/></svg>
-<strong>Flightline</strong><span>DO-178B/C</span><small>● &nbsp; Local processing</small></div></header>
-<main class="wrap">
-<div class="bar hero"><div><div class="eyebrow">VERIFICATION &nbsp; / &nbsp; TRACEABILITY</div><h1>Trace review</h1></div>
-<div class="actions"><button id="demo">Load sample</button><button class="primary" id="open">Import CSV files</button></div></div>
-<p id="message" role="alert"></p>
-<section id="review" hidden>
-<div class="bar context" id="context"></div>
-<div id="metrics"></div>
-<section class="panel">
-<div class="bar heading"><h2>Review log</h2><div class="actions"><button id="html">Export HTML</button><button id="json">JSON</button></div></div>
-<div class="bar tools"><select id="filter" aria-label="Filter by status"></select><input type="search" id="query" placeholder="Search requirement or test ID" aria-label="Search requirement or test ID"><span id="total" aria-live="polite"></span></div>
-<div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="body"></tbody></table></div>
-<div class="bar pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
-</section></section>
-<footer>Advisory review only · Verify completeness and test adequacy independently. No compliance determination. &nbsp; v0.1.0</footer>
-</main>
-<dialog id="dialog" aria-labelledby="title"><form id="form">
-<h2 id="title">Import a baseline</h2>
-<p>Select three UTF-8 CSV files. Files stay on this device. Importing replaces the current review.</p>
-<div class="grid">
-<label>Project<input required name="project" placeholder="Project name"></label>
-<label>Standard<select name="revision"><option value="C">DO-178C</option><option value="B">DO-178B</option></select></label>
-<label>Baseline<input required name="baseline" placeholder="B1"></label>
-<label>Target build<input required name="build" placeholder="X2"></label>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DO-178C · Quick reference</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:#faf9f5;color:#172e3e;font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;display:grid;grid-template-columns:270px 1fr;gap:6%;padding:0 28px}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:30px 6px 24px 0}
+header{padding:43px 0 22px;border-bottom:2px solid #182f40}
+a{color:#036d66;text-underline-offset:3px}
+.brand,button,nav a,.top{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:19px}
+input,button{font:inherit;font-size:14px;border:1px solid #bfcaca;border-radius:7px;background:white;padding:10px;color:inherit}
+input{width:100%;margin:22px 0 12px}
+button{cursor:pointer;padding:6px 14px}
+nav a{text-decoration:none;font-size:14px;line-height:1.3;padding:9px 6px;color:#294258;border-radius:5px}
+nav a:hover,nav a.active,button:hover{background:#deeee9;color:#035d57}
+nav b{font:13px monospace;min-width:22px;color:#08726c}
+.top{justify-content:space-between}
+small,.tag,em{font:700 11px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:#086a63}
+h1,h2,p{margin:0}
+h1{font:normal clamp(36px,4.6vw,58px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:10px 0 16px}
+header p,footer{color:#465e69}
+article{padding:28px 0;border-bottom:1px solid #ccd5d3;break-inside:avoid}
+h2{font:normal 29px/1.25 Georgia,serif;margin:5px 0 12px}
+h2 a{color:inherit;text-decoration:none}
+h2 a:hover{text-decoration:underline}
+.question{font-weight:650;margin-bottom:4px}
+.example{background:#e7f2ed;border-left:3px solid #128679;padding:13px 18px;margin:16px 0 9px;border-radius:0 8px 8px 0}
+em{display:block;margin-bottom:4px}
+.note{color:#48616e;font-size:14px}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin:12px 0}
+td,th{border-bottom:1px solid #bccfc9;padding:6px}
+footer{padding:25px 0 60px;font-size:14px}
+#empty{margin:26px 0}
+[hidden]{display:none!important}
+@media(max-width:800px){main{display:block;padding:0 18px}aside{position:static;height:auto;padding:16px 0 0}nav{display:flex;overflow:auto;white-space:nowrap}nav a{background:#f0efea;margin-right:6px}header{padding:22px 0}h2{font-size:25px}.example{padding:12px}}
+@media print{aside,button,#empty{display:none}main{display:block;padding:0}body{font-size:10pt;background:#fff}article,article[hidden]{display:block!important;padding:12px 0}header{padding:0 0 12px}h1{font-size:26pt}h2{font-size:18pt}.example{margin:6px 0;padding:6px 12px}.note,td,th{font-size:9pt}footer{padding-bottom:0}}
+</style>
+<main>
+<aside>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#123b48"/><path d="M4 19 28 6 17 27 14 17 24 10 11 18Z" fill="#87e2ca"/></svg> DO-178C</div>
+<input type="search" id="search" placeholder="Search topics or acronyms" aria-label="Search guide">
+<nav aria-label="Sections">
+<a href="#s01"><b>01</b>Purpose and scope</a>
+<a href="#s02"><b>02</b>System safety and software levels</a>
+<a href="#s03"><b>03</b>Software life cycle</a>
+<a href="#s04"><b>04</b>Planning</a>
+<a href="#s05"><b>05</b>Development</a>
+<a href="#s06"><b>06</b>Verification</a>
+<a href="#s07"><b>07</b>Configuration management</a>
+<a href="#s08"><b>08</b>Quality assurance</a>
+<a href="#s09"><b>09</b>Certification liaison</a>
+<a href="#s10"><b>10</b>Certification process</a>
+<a href="#s11"><b>11</b>Life cycle data</a>
+<a href="#s12"><b>12</b>Additional considerations</a>
+<a href="#sA"><b>A</b>Objectives by software level</a>
+<a href="#sB"><b>B</b>Acronyms and glossary</a>
+</nav>
+</aside>
+<div>
+<header>
+<div class="top"><small>Airborne software · DO-178C</small><button onclick="window.print()">Print guide</button></div>
+<h1>Quick reference</h1>
+<p>One example runs through all 12 sections and both annexes. A fictional cockpit display shows the last valid temperature until its age reaches <strong>2,000 ms</strong>. Then it shows dashes. The timeout is illustrative.</p>
+</header>
+<p id="empty" hidden>No matching sections. Try “verification”, “PSAC” or “tool”.</p>
+<article id="s01">
+<div class="tag">Section 1</div>
+<h2><a href="#s01">Purpose and scope</a></h2>
+<p class="question">What does DO-178C help you show?</p>
+<p>It describes how to build confidence that airborne software performs its intended functions. Teams use objectives, activities and recorded evidence to support an approval.</p>
+
+<div class="example"><em>Example</em>The team defines the software boundary as the temperature display logic. The sensor hardware and its accuracy are addressed separately at system level.
 </div>
-<div id="files"></div>
-<p id="error" role="alert"></p>
-<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="run">Run review</button></div>
-</form></dialog>
-<script src="trace.js"></script><script src="app.js"></script>
+<p class="note"><strong>Look for</strong> &nbsp; Scope statement and software interfaces</p>
+</article>
+<article id="s02">
+<div class="tag">Section 2</div>
+<h2><a href="#s02">System safety and software levels</a></h2>
+<p class="question">Who decides how much assurance is needed?</p>
+<p>System safety assessment considers how software could contribute to a failure, including the effect of architectural protections. The resulting software level (A–E) determines which objectives apply.</p>
+<table><tr><th>Software level</th><th>Associated failure condition</th></tr><tr><td>A</td><td>Catastrophic</td></tr><tr><td>B</td><td>Hazardous / severe-major</td></tr><tr><td>C</td><td>Major</td></tr><tr><td>D</td><td>Minor</td></tr><tr><td>E</td><td>No safety effect</td></tr></table>
+<div class="example"><em>Example</em>A frozen value could look like a live temperature. The safety team assesses what the crew might do and whether another independent indication exists before assigning a level.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; System safety assessment and allocated requirements</p>
+</article>
+<article id="s03">
+<div class="tag">Section 3</div>
+<h2><a href="#s03">Software life cycle</a></h2>
+<p class="question">When can work move to the next stage?</p>
+<p>Define how planning, development and verification fit together. Set transition criteria for moving between activities, including how changes return to earlier work.</p>
+
+<div class="example"><em>Example</em>Before coding starts, reviewers check that the requirement defines the exact timeout boundary. An ambiguous phrase like “after a while” goes back for clarification.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Entry and exit criteria, review record</p>
+</article>
+<article id="s04">
+<div class="tag">Section 4</div>
+<h2><a href="#s04">Planning</a></h2>
+<p class="question">How will the team show that its process works?</p>
+<p>The Plan for Software Aspects of Certification (PSAC) explains the proposed approach. Supporting plans cover development, verification, configuration management and quality assurance.</p>
+<p class="note">SDP · Software Development Plan<br>SVP · Software Verification Plan<br>SCMP · Software Configuration Management Plan<br>SQAP · Software Quality Assurance Plan</p>
+<div class="example"><em>Example</em>The verification plan calls for a simulated clock to test boundary values and a target test to check when the screen actually changes. The plan identifies who reviews the results.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; PSAC · SDP · SVP · SCMP · SQAP</p>
+</article>
+<article id="s05">
+<div class="tag">Section 5</div>
+<h2><a href="#s05">Development</a></h2>
+<p class="question">How does a system need become software?</p>
+<p>Turn allocated requirements into high-level software requirements, architecture, detailed requirements and code. Preserve traceability. Feed derived requirements back to system and safety teams for assessment.</p>
+
+<div class="example"><em>Example</em>SYS-07 says to flag stale data. HLR-12 says to show dashes at the first display refresh when the last valid sample is at least 2,000 ms old. LLR-03 defines the age comparison in milliseconds.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; SYS-07 → HLR-12 → LLR-03 → display logic</p>
+</article>
+<article id="s06">
+<div class="tag">Section 6</div>
+<h2><a href="#s06">Verification</a></h2>
+<p class="question">Does the implementation meet its requirements?</p>
+<p>Use reviews, analyses and requirements-based tests, including normal and robustness cases. Check requirements coverage and the applicable structural coverage. Investigate gaps in either.</p>
+
+<div class="example"><em>Example</em>With the last valid reading at 18 °C, simulate refreshes at the ages below. A comparison using &gt; instead of ≥ fails exactly at 2,000 ms. Also test recovery when a fresh valid reading arrives.
+<table><tr><th>Sample age</th><th>Expected display</th></tr><tr><td>1,999 ms</td><td>18 °C</td></tr><tr><td>2,000 ms</td><td>– –</td></tr><tr><td>2,001 ms</td><td>– –</td></tr></table></div>
+<p class="note"><strong>Look for</strong> &nbsp; Test procedure, expected and actual results, coverage analysis</p>
+</article>
+<article id="s07">
+<div class="tag">Section 7</div>
+<h2><a href="#s07">Configuration management</a></h2>
+<p class="question">Can you identify exactly what was tested?</p>
+<p>Control versions, baselines, changes, problem reports and releases. Keep the information needed to retrieve the matching software, tools and evidence.</p>
+
+<div class="example"><em>Example</em>Build 1.3 fails at 2,000 ms. Record the defect, assess the impact of the fix, then link the changed source and repeated tests to build 1.4. Keep the old results with 1.3.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Change record, baseline and Software Configuration Index (SCI)</p>
+</article>
+<article id="s08">
+<div class="tag">Section 8</div>
+<h2><a href="#s08">Quality assurance</a></h2>
+<p class="question">Did the team follow the agreed process?</p>
+<p>Software quality assurance checks compliance with plans and standards, records deviations and tracks their resolution. It also checks the release for conformity.</p>
+
+<div class="example"><em>Example</em>The plan requires an independent review of the timeout tests. The author signed as the sole reviewer. Quality assurance records the deviation and checks that an eligible reviewer completes the review.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Audit finding, corrective action and closure evidence</p>
+</article>
+<article id="s09">
+<div class="tag">Section 9</div>
+<h2><a href="#s09">Certification liaison</a></h2>
+<p class="question">What should the applicant discuss with the authority?</p>
+<p>Coordinate the proposed approach, raise issues early and make supporting data available for review. Explain how the completed work addresses the plan and applicable objectives.</p>
+
+<div class="example"><em>Example</em>The applicant explains which clock tests run on a simulator, what timing behavior it cannot reproduce, and how target tests address that limitation.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; PSAC, review correspondence and Software Accomplishment Summary (SAS)</p>
+</article>
+<article id="s10">
+<div class="tag">Section 10</div>
+<h2><a href="#s10">Certification process</a></h2>
+<p class="question">Where does software evidence fit into approval?</p>
+<p>The applicant identifies the certification basis and proposed means of compliance. Software evidence supports the broader aircraft or equipment approval decision.</p>
+
+<div class="example"><em>Example</em>For the display installation, the applicant connects the stale-data hazard to the software requirement and its test results. The system team also demonstrates the indication on the installed display.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Certification basis, compliance records and system evidence</p>
+</article>
+<article id="s11">
+<div class="tag">Section 11</div>
+<h2><a href="#s11">Life cycle data</a></h2>
+<p class="question">Which records tell the story of a release?</p>
+<p>Identify the data that document plans, requirements, design, implementation, verification and release. The SCI identifies the configuration. The SAS summarizes accomplishments and deviations.</p>
+
+<div class="example"><em>Example</em>A reviewer starts with build 1.4 in the SCI, follows HLR-12 to test TC-12, and retrieves the recorded result at 2,000 ms. The SAS explains how the planned verification was completed.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; SCI → requirements → verification results → SAS</p>
+</article>
+<article id="s12">
+<div class="tag">Section 12</div>
+<h2><a href="#s12">Additional considerations</a></h2>
+<p class="question">What changes when you reuse software or rely on tools?</p>
+<p>Assess reused software against its new context. For tools, examine intended use, possible errors and which checks the project would eliminate or reduce. Consider qualification under DO-330 where applicable.</p>
+
+<div class="example"><em>Example</em>A script compares expected and recorded display values. If the team relies on its verdict to skip manual comparisons, assess whether the script could miss a failure and whether qualification is needed.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Reuse assessment, tool-use rationale or alternative method justification</p>
+</article>
+<article id="sA">
+<div class="tag">Annex A</div>
+<h2><a href="#sA">Objectives by software level</a></h2>
+<p class="question">How do you use the Annex A tables?</p>
+<p>Find the relevant process and objective. Read the assigned level’s column, check independence and identify the expected outputs and control categories. Follow the references back to the main text.</p>
+
+<div class="example"><em>Example</em>For HLR-12, consult Table A-3 for review of high-level requirements. Check the assigned level and record who verified that the 2,000 ms rule is precise and testable.
+</div>
+<p class="note"><strong>Look for</strong> &nbsp; Objective, applicability, reviewer and evidence location</p>
+</article>
+<article id="sB">
+<div class="tag">Annex B</div>
+<h2><a href="#sB">Acronyms and glossary</a></h2>
+<p class="question">What do the terms mean in context?</p>
+<p>Use the glossary to align terminology across teams. A high-level requirement (HLR) describes software behavior. A low-level requirement (LLR) provides detail for implementation.</p>
+
+<div class="example"><em>Example</em>HLR-12 specifies what appears on screen. LLR-03 defines how to compare sample age with the timeout. TC-12 is the project’s identifier for a test case that checks the boundary.
+</div>
+<p class="note"><strong>Terms</strong> &nbsp; HLR = high-level requirement · LLR = low-level requirement</p>
+</article>
+<footer>Study aid only. Use the controlled standard and applicable project plans for compliance decisions. Section labels are paraphrased.<br>
+<a href="https://www.rtca.org/do-178/">RTCA overview</a> · <a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf">FAA AC 20-115D</a> · <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-acceptable-means-2?page=22">EASA AMC 20-115D</a></footer>
+</div></main>
+<script>
+const search = document.querySelector('#search');
+const sections = [...document.querySelectorAll('article')];
+const links = [...document.querySelectorAll('nav a')];
+function highlight(){
+  const current = sections.filter(s=>!s.hidden && s.getBoundingClientRect().top<=100).pop() || sections.find(s=>!s.hidden);
+  links.forEach((a,i)=>a.classList.toggle('active',sections[i]===current));
+}
+function filter(){
+  const term = search.value.trim().toLowerCase();
+  sections.forEach((s,i)=>{
+    links[i].hidden = s.hidden = !s.textContent.toLowerCase().includes(term);
+  });
+  document.querySelector('#empty').hidden=sections.some(s=>!s.hidden);
+  window.scrollTo(0,0);
+  highlight();
+}
+search.oninput=filter;
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('hashchange',()=>{
+  const target=sections.find(s=>'#'+s.id===location.hash);
+  if(target?.hidden){search.value='';filter();target.scrollIntoView();}
+});
+highlight();
+</script>
 </html>
