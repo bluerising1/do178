@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Flightline • Trace review</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#62e4d0" d="M2 26 32 4 20 33l-4-11 10-11L12 22z"/><path fill="white" d="m4 32 8-8 2 5z"/></svg>
+<strong>Flightline</strong><span>DO-178B/C</span><small>● &nbsp; Local processing</small></div></header>
+<main class="wrap">
+<div class="bar hero"><div><div class="eyebrow">VERIFICATION &nbsp; / &nbsp; TRACEABILITY</div><h1>Trace review</h1></div>
+<div class="actions"><button id="demo">Load sample</button><button class="primary" id="open">Import CSV files</button></div></div>
+<p id="message" role="alert"></p>
+<section id="review" hidden>
+<div class="bar context" id="context"></div>
+<div id="metrics"></div>
+<section class="panel">
+<div class="bar heading"><h2>Review log</h2><div class="actions"><button id="html">Export HTML</button><button id="json">JSON</button></div></div>
+<div class="bar tools"><select id="filter" aria-label="Filter by status"></select><input type="search" id="query" placeholder="Search requirement or test ID" aria-label="Search requirement or test ID"><span id="total" aria-live="polite"></span></div>
+<div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="bar pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section></section>
+<footer>Advisory review only · Verify completeness and test adequacy independently. No compliance determination. &nbsp; v0.1.0</footer>
+</main>
+<dialog id="dialog" aria-labelledby="title"><form id="form">
+<h2 id="title">Import a baseline</h2>
+<p>Select three UTF-8 CSV files. Files stay on this device. Importing replaces the current review.</p>
+<div class="grid">
+<label>Project<input required name="project" placeholder="Project name"></label>
+<label>Standard<select name="revision"><option value="C">DO-178C</option><option value="B">DO-178B</option></select></label>
+<label>Baseline<input required name="baseline" placeholder="B1"></label>
+<label>Target build<input required name="build" placeholder="X2"></label>
+</div>
+<div id="files"></div>
+<p id="error" role="alert"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="run">Run review</button></div>
+</form></dialog>
+<script src="trace.js"></script><script src="app.js"></script>
+</html>
